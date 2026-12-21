@@ -6,7 +6,7 @@ import { SiteShell } from './SiteShell'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <SiteShell downloadsPage>
+    <SiteShell page="downloads">
       <section className="section" aria-labelledby="downloads-title">
         <div className="container">
           <div className="section-sheet section-grid">

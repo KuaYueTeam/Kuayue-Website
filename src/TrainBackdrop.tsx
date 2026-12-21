@@ -60,8 +60,7 @@ interface PassingSwapAnim {
 }
 
 function getThemePalette(): ThemePalette {
-  const dark =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
+  const dark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
   return dark
     ? { bg: 0x212224, ballast: 0x2e3033, earth: 0x242628 }
     : { bg: 0xedebe6, ballast: 0xcbc7bd, earth: 0xdedbd2 }
@@ -1076,8 +1075,6 @@ export function TrainBackdrop() {
     }
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const schemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
-
     const handleMotion = () => {
       const reduced = motionQuery.matches
       patchRailwayState({
@@ -1107,7 +1104,7 @@ export function TrainBackdrop() {
     window.addEventListener('resize', onScrollOrResize, { passive: true })
     window.addEventListener('scroll', onScrollOnly, { passive: true })
     motionQuery.addEventListener('change', handleMotion)
-    schemeQuery.addEventListener('change', handleScheme)
+    window.addEventListener('kuayue-theme-change', handleScheme)
     document.addEventListener('visibilitychange', handleVisibility)
 
     return () => {
@@ -1121,7 +1118,7 @@ export function TrainBackdrop() {
       window.removeEventListener('resize', onScrollOrResize)
       window.removeEventListener('scroll', onScrollOnly)
       motionQuery.removeEventListener('change', handleMotion)
-      schemeQuery.removeEventListener('change', handleScheme)
+      window.removeEventListener('kuayue-theme-change', handleScheme)
       document.removeEventListener('visibilitychange', handleVisibility)
       for (const asset of assetCache.values()) {
         disposeObjectTree(asset.root)
