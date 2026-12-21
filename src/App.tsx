@@ -1,8 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   gameplayFeatures,
-  KASUGA_URL,
-  REPO_URL,
   rollingStock,
   type PageSectionKey,
   type StockCategory,
@@ -13,6 +11,7 @@ import {
 } from './railwayStore'
 import { GallerySection } from './GallerySection'
 import { ShowcaseSection } from './ShowcaseSection'
+import { SiteShell } from './SiteShell'
 
 const TrainBackdrop = lazy(() => import('./TrainBackdrop'))
 
@@ -26,23 +25,6 @@ const filters: Filter[] = [
   '货车',
   '转向架',
 ]
-
-function Header() {
-  return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <a href="#top" className="brand">
-          KuaYue 跨越
-        </a>
-        <nav className="site-nav" aria-label="主导航">
-          <a href={REPO_URL} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-        </nav>
-      </div>
-    </header>
-  )
-}
 
 function Hero() {
   const setHeroRef = useCallback((el: HTMLElement | null) => {
@@ -185,7 +167,6 @@ export function App() {
       'example',
       'gallery',
       'stock',
-      'getting-started',
     ]
     const sections = sectionIds
       .map((id) => document.getElementById(id))
@@ -372,74 +353,42 @@ export function App() {
         <div className="backdrop-scrim-inner" ref={scrimInnerRef} />
       </div>
 
-      <div className="site-shell">
-        <a href="#main-content" className="skip-link">
-          跳至主要内容
-        </a>
-        <Header />
+      <SiteShell>
+        <Hero />
 
-        <main id="main-content">
-          <Hero />
-
-          <Section
-            id="features"
-            title="核心玩法"
-            description="围绕真实中国铁路的搭建与运转体验设计，兼顾车辆细化拼装、线路供电与联锁调度。"
-          >
-            <div className="cards stagger-group">
-              {gameplayFeatures.map((feat, idx) => (
-                <article key={feat.title} className="card stagger-item">
-                  <header className="card-head">
-                    <h3>{feat.title}</h3>
-                    <span className="card-index mono" aria-hidden="true">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                  </header>
-                  <p>{feat.summary}</p>
-                  <p className="card-detail">{feat.detail}</p>
-                </article>
-              ))}
-            </div>
-          </Section>
-
-          <ShowcaseSection />
-
-          <GallerySection />
-
-          <Section
-            id="stock"
-            title="模组内容"
-            description="机车，客车，转向架等"
-          >
-            <StockTable />
-
-
-          </Section>
-
-
-        </main>
-
-        <footer className="site-footer">
-          <div className="container">
-            <div className="section-sheet footer-inner">
-              <p>KuaYue 跨越模组 · 适用 Minecraft 1.21.1 / NeoForge / Create</p>
-              <p>
-                <a href={REPO_URL} target="_blank" rel="noreferrer">
-                  KuaYue GitHub
-                </a>
-                {' · '}
-                <a href={KASUGA_URL} target="_blank" rel="noreferrer">
-                  KasugaLibNext
-                </a>
-                {' · '}
-                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">
-                  粤ICP备2025464846号-1
-                </a>
-              </p>
-            </div>
+        <Section
+          id="features"
+          title="核心玩法"
+          description="围绕真实中国铁路的搭建与运转体验设计，兼顾车辆细化拼装、线路供电与联锁调度。"
+        >
+          <div className="cards stagger-group">
+            {gameplayFeatures.map((feat, idx) => (
+              <article key={feat.title} className="card stagger-item">
+                <header className="card-head">
+                  <h3>{feat.title}</h3>
+                  <span className="card-index mono" aria-hidden="true">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </header>
+                <p>{feat.summary}</p>
+                <p className="card-detail">{feat.detail}</p>
+              </article>
+            ))}
           </div>
-        </footer>
-      </div>
+        </Section>
+
+        <ShowcaseSection />
+
+        <GallerySection />
+
+        <Section
+          id="stock"
+          title="模组内容"
+          description="机车，客车，转向架等"
+        >
+          <StockTable />
+        </Section>
+      </SiteShell>
     </>
   )
 }
