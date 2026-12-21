@@ -1,5 +1,5 @@
 export const REPO_URL = 'https://github.com/KuaYueTeam/KuaYue'
-export const KASUGA_URL = 'https://github.com/KasugaLibGroup/KasugaLibNext'
+export const KASUGA_URL = 'https://github.com/LatticeTeam/Lattice'
 
 export type StockCategory =
   | '机车'
