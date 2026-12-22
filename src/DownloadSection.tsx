@@ -126,6 +126,10 @@ export function DownloadSection() {
 
       <div className="download-requirements">
         <p><strong>运行要求</strong> Minecraft 1.21.1、NeoForge 21.1.268+、Create 6.0.10-280、LDLib2 2.2.1+。</p>
+        <div className="download-dependencies">
+          <a href="https://modrinth.com/mod/create" target="_blank" rel="noreferrer">Create 下载</a>
+          <a href="https://modrinth.com/mod/ldlib" target="_blank" rel="noreferrer">LDLib2 下载</a>
+        </div>
         <p>Nightly 为测试版，可能有未修复的问题。</p>
       </div>
 
