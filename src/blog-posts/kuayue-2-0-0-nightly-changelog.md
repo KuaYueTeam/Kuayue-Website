@@ -43,7 +43,7 @@
 
 <figure>
   <img src="/images/blogs/kuayue-2-0-0-nightly-changelog/electrical-connector-models.png" alt="三个带红色外壳的连接器，其中一个接有线缆" loading="lazy" decoding="async">
-  <figcaption>blockbench中建模的风管</figcaption>
+  <figcaption>blockbench中建模的电气连接器</figcaption>
 </figure>
 
 ### 4. 科技树系统全面重置
