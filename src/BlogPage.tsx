@@ -25,9 +25,12 @@ function formatPost(post: BlogPost) {
   return { ...post, cover, html: body?.innerHTML ?? '' }
 }
 
-function AuthorLink({ author }: { author: BlogPost['author'] }) {
+function PostAuthor({ author }: { author: BlogPost['author'] }) {
+  const github = author.github.trim()
+  if (!github) return <span>{author.name}</span>
+
   return (
-    <a href={`https://github.com/${encodeURIComponent(author.github)}`} target="_blank" rel="noreferrer">
+    <a href={`https://github.com/${encodeURIComponent(github)}`} target="_blank" rel="noreferrer">
       {author.name}
     </a>
   )
@@ -74,7 +77,7 @@ function BlogIndex() {
                 />
                 <h2>{post.title}</h2>
               </a>
-              <p className="blog-author"><AuthorLink author={post.author} /></p>
+              <p className="blog-author"><PostAuthor author={post.author} /></p>
             </li>
           )
         })}
@@ -139,7 +142,7 @@ function BlogArticle({ entry }: { entry: BlogPost }) {
             <header className="blog-article-header">
               <h1 className="blogs-title" id="post-title">{post.title}</h1>
               <p className="blog-author blog-article-meta">
-                <AuthorLink author={post.author} />
+                <PostAuthor author={post.author} />
                 <time dateTime={post.createdAt}>{dateFormatter.format(new Date(post.createdAt))}</time>
               </p>
             </header>
