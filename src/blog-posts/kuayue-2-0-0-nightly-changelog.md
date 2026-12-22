@@ -38,12 +38,12 @@
 
 <figure>
   <img src="/images/blogs/kuayue-2-0-0-nightly-changelog/connected-carriages.jpg" alt="两节车厢之间垂下的黑色连接线" loading="lazy" decoding="async">
-  <figcaption>两节车厢之间的连接线</figcaption>
+  <figcaption>两节车厢之间的风管</figcaption>
 </figure>
 
 <figure>
   <img src="/images/blogs/kuayue-2-0-0-nightly-changelog/electrical-connector-models.png" alt="三个带红色外壳的连接器，其中一个接有线缆" loading="lazy" decoding="async">
-  <figcaption>重新建模的电气连接器与缆线</figcaption>
+  <figcaption>blockbench中建模的风管</figcaption>
 </figure>
 
 ### 4. 科技树系统全面重置
