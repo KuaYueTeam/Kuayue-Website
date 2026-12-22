@@ -7,11 +7,12 @@ Use these instructions when adding or editing a KuaYue website blog post.
 - Register post metadata and Markdown imports in `src/blog-posts.ts`.
 - Store each post body in `src/blog-posts/<slug>.md` and import it with the Vite `?raw` suffix.
 - Store post images in `public/images/blogs/<slug>/`. Reference public image paths with `import.meta.env.BASE_URL` in post metadata and with root-relative paths in Markdown.
+- Apply the KuaYue logo to original blog attachments with `uv run scripts/watermark-blog-image.py <original> <output>`. The script uses 15% of the image’s long edge for the visible logo width and a 2% margin at the bottom right.
 - Posts are authored in the repository. Do not add a CMS, remote content source, or runtime publishing workflow.
 
 ## Required Metadata
 
-Each registered post must have a unique URL-safe `slug`, a `title`, an `author` with a display `name` and GitHub account in `github`, a `createdAt` date in `YYYY-MM-DD` format, a `cover`, and its Markdown source.
+Each registered post must have a unique URL-safe `slug`, a `title`, an `author` with a display `name` and a `github` field, a `createdAt` date in `YYYY-MM-DD` format, a `cover`, and its Markdown source. Set `github` to an empty string to display the author as plain text.
 
 Use an explicitly configured cover when a post has its own artwork. Give it meaningful alt text. A `darkSrc` may be set beside `src` when a dark-theme image is available. The list card and article cover follow the selected site theme automatically.
 
