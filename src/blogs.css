@@ -77,7 +77,11 @@
 
   .site-shell:has(.blog-detail-page) {
     min-height: 100svh;
-    background: light-dark(#e9ebee, #232629);
+    background: #e9ebee;
+  }
+
+  :root[data-theme='dark'] .site-shell:has(.blog-detail-page) {
+    background: #232629;
   }
 
   .blog-back {
@@ -88,16 +92,29 @@
   }
 
   .blog-article {
-    --surface: light-dark(#f4f5f6, #232527);
-    --surface-strong: light-dark(#e9ebee, #2c2e31);
-    --border: light-dark(#d8dce0, #3a3d40);
-    --muted: light-dark(#565e67, #a3a6ad);
-    --accent: light-dark(#1d4d3e, #79b89e);
+    --surface: #f4f5f6;
+    --surface-strong: #e9ebee;
+    --border: #d8dce0;
+    --muted: #565e67;
+    --accent: #1d4d3e;
+    --paper-shadow: rgb(23 33 43 / 12%);
 
     min-block-size: clamp(35rem, 132vw, 70rem);
-    background: light-dark(#fff, #181a1b);
-    color: light-dark(#20252a, #ededeb);
-    box-shadow: 0 0 0 1px var(--border), 0 0.5rem 1.5rem light-dark(rgb(23 33 43 / 12%), rgb(0 0 0 / 24%));
+    background: #fff;
+    color: #20252a;
+    box-shadow: 0 0 0 1px var(--border), 0 0.5rem 1.5rem var(--paper-shadow);
+  }
+
+  :root[data-theme='dark'] .blog-article {
+    --surface: #232527;
+    --surface-strong: #2c2e31;
+    --border: #3a3d40;
+    --muted: #a3a6ad;
+    --accent: #79b89e;
+    --paper-shadow: rgb(0 0 0 / 24%);
+
+    background: #181a1b;
+    color: var(--text);
   }
 
   .blog-article-body {
