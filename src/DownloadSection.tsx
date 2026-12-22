@@ -9,10 +9,19 @@ const fileSize = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 1 })
 
 export function DownloadSection() {
   const [downloads, setDownloads] = useState<Partial<Record<ModId, DownloadState>>>({})
-  const [selection, setSelection] = useState<Partial<Record<ModId, DownloadFile>>>({})
+  const [selection, setSelection] = useState<Partial<Record<ModId, string | null>>>({})
   const [refreshCount, setRefreshCount] = useState(0)
   const [isRefreshing, setIsRefreshing] = useState(true)
-  const selectedFiles = Object.entries(selection).filter((entry) => entry[1] !== undefined)
+  const modDownloads = downloadMods.map(({ id, name }) => {
+    const state = downloads[id]
+    const files = state && 'files' in state ? state.files : []
+    const selectedUrl = selection[id]
+    const selectedFile = selectedUrl === undefined
+      ? files[0]
+      : files.find((file) => file.url === selectedUrl)
+
+    return { id, name, state, files, selectedFile }
+  })
 
   useEffect(() => {
     const controller = new AbortController()
@@ -25,14 +34,9 @@ export function DownloadSection() {
         const files = await fetchLatestDownloads(await repositoryId, mod, signal)
         if (controller.signal.aborted) return
         setDownloads((current) => ({ ...current, [id]: { files } }))
-        setSelection((current) => ({
-          ...current,
-          [id]: files.find((file) => file.url === current[id]?.url),
-        }))
       } catch {
         if (controller.signal.aborted) return
         setDownloads((current) => ({ ...current, [id]: { error: true } }))
-        setSelection((current) => ({ ...current, [id]: undefined }))
       }
     })
 
@@ -48,16 +52,16 @@ export function DownloadSection() {
     setRefreshCount((count) => count + 1)
   }
 
-  function selectFile(mod: ModId, file?: DownloadFile) {
-    setSelection((current) => ({ ...current, [mod]: file }))
+  function selectFile(mod: ModId, url: string | null) {
+    setSelection((current) => ({ ...current, [mod]: url }))
   }
 
   function startDownloads() {
-    for (const [mod, file] of selectedFiles) {
-      if (!file) continue
+    for (const { id, selectedFile } of modDownloads) {
+      if (!selectedFile) continue
       const link = document.createElement('a')
-      link.href = file.url
-      link.target = `download-target-${mod}`
+      link.href = selectedFile.url
+      link.target = `download-target-${id}`
       link.click()
     }
   }
@@ -81,9 +85,7 @@ export function DownloadSection() {
       </div>
 
       <div className="download-groups">
-        {downloadMods.map(({ id, name }) => {
-          const state = downloads[id]
-          const files = state && 'files' in state ? state.files : []
+        {modDownloads.map(({ id, name, state, files, selectedFile }) => {
           const status = !state ? '正在加载版本…'
             : 'error' in state ? '暂时无法加载版本，请刷新列表重试。'
             : files.length === 0 ? '暂无可下载的 Nightly 版本。'
@@ -98,8 +100,8 @@ export function DownloadSection() {
                   <input
                     type="radio"
                     name={`download-${id}`}
-                    checked={selection[id] === file}
-                    onChange={() => selectFile(id, file)}
+                    checked={selectedFile === file}
+                    onChange={() => selectFile(id, file.url)}
                   />
                   <span className="download-filename">
                     <span className="mono">{file.name}</span>{' '}
@@ -113,8 +115,8 @@ export function DownloadSection() {
                   <input
                     type="radio"
                     name={`download-${id}`}
-                    checked={!selection[id]}
-                    onChange={() => selectFile(id)}
+                    checked={!selectedFile}
+                    onChange={() => selectFile(id, null)}
                   />
                   暂不下载
                 </label>
@@ -134,7 +136,7 @@ export function DownloadSection() {
       </div>
 
       <div className="download-actions">
-        <button type="button" className="btn btn-primary" disabled={isRefreshing || selectedFiles.length === 0} onClick={startDownloads}>
+        <button type="button" className="btn btn-primary" disabled={isRefreshing || !modDownloads.some(({ selectedFile }) => selectedFile)} onClick={startDownloads}>
           开始下载
         </button>
         <button type="button" className="btn btn-secondary" disabled={isRefreshing} onClick={refreshDownloads}>
