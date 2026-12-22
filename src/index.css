@@ -16,18 +16,6 @@
   --on-accent: #ffffff;
   --disabled-text: #8c8e94;
 
-  --bg: light-dark(#f6f5f2, #171819);
-  --surface: light-dark(#edebe6, #212224);
-  --surface-strong: light-dark(#e3e0d9, #2b2d30);
-  --text: light-dark(#1b1b1d, #ededeb);
-  --muted: light-dark(#585a60, #a3a6ad);
-  --hero-muted: light-dark(#32343a, #d4d6dc);
-  --border: light-dark(#d5d2ca, #323438);
-  --accent: light-dark(#1d4d3e, #79b89e);
-  --accent-hover: light-dark(#163d31, #92cbb3);
-  --on-accent: light-dark(#ffffff, #101714);
-  --disabled-text: light-dark(#8c8e94, #666970);
-
   --sans: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'NSimSun', Georgia, serif;
   --display: 'Ma Shan Zheng', 'Noto Serif SC', 'STKaiti', 'KaiTi', serif;
@@ -37,6 +25,20 @@
   --measure: 68ch;
   --container-max: 72rem;
 }
+
+  :root:where([data-theme='dark']) {
+    --bg: #171819;
+    --surface: #212224;
+    --surface-strong: #2b2d30;
+    --text: #ededeb;
+    --muted: #a3a6ad;
+    --hero-muted: #d4d6dc;
+    --border: #323438;
+    --accent: #79b89e;
+    --accent-hover: #92cbb3;
+    --on-accent: #101714;
+    --disabled-text: #666970;
+  }
 
   @media (forced-colors: active) {
     :root {
